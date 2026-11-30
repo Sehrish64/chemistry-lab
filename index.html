@@ -823,6 +823,10 @@
   .btag { background: var(--yellow); color: var(--navy); box-shadow: none; }
   .btag.test { background: var(--cyan); color: #ffffff; box-shadow: none; }
   .exp-list button.sel .btag { background: rgba(255,255,255,.2); color: #fff; }
+  /* --- Badge alignment: har button ek flex row — naam left, badge hamesha right edge par,
+         taake sare badges ek hi seedhi column mein ek ke neeche ek ayen (phone par bhi) --- */
+  .exp-list button { display: flex; align-items: center; gap: 10px; }
+  .exp-list button .btag { margin-left: auto; margin-top: 0; flex: 0 0 auto; }
 
   /* --- Bottles / shelf --- */
   .bottle {
