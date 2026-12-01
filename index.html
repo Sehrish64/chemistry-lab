@@ -907,19 +907,6 @@
     .nn-banner { max-width: 440px; }
   }
 
-  /* --- Inner views (experiment / free lab / sandbox): wohi brand card, compact ---
-     Header ek hi global element hai jo har view ke upar rehta hai. Inner views
-     par sirf bara illustration banner chhup jata hai aur padding tight ho jati
-     hai, taake bench ko jagah mile — logo line, "Chemistry Lab" title, tagline
-     aur teeno pills bilkul wohi rehte hain, koi duplicate header nahi. */
-  body.inner-view header { padding: 16px 20px 14px; }
-  body.inner-view .nn-banner { display: none; }
-  body.inner-view header h1 { font-size: 32px; margin-top: 2px; }
-  @media (max-width: 760px) {
-    body.inner-view header { padding: 14px 12px 12px; }
-    body.inner-view header h1 { font-size: 27px; }
-  }
-
   /* ================================================================
      SIZE STANDARD (Sehrish, 1 Dec 2026 — @engineeringnerdscience
      reel = poori lab ka standard size). Poori tafseel:
@@ -3831,7 +3818,6 @@
     if (name === 'free') document.getElementById('freeLabSlot').appendChild(labEl);
     if (name === 'mix') document.getElementById('mixLabSlot').appendChild(labEl);
     if (name !== 'mix') document.body.classList.remove('mix-on');
-    document.body.classList.toggle('inner-view', name !== 'home');
     window.scrollTo(0, 0);
   }
 
