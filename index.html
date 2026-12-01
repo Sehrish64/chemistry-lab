@@ -428,7 +428,7 @@
 
   /* ---------- Views: saaf Home / Experiment page / Free Lab ---------- */
   #viewHome { width: 100%; max-width: 880px; }
-  #viewExp, #viewFree { width: 100%; max-width: 1200px; }
+  #viewExp, #viewFree, #viewMix { width: 100%; max-width: 1200px; }
   .home-hint { text-align: center; font-size: 16px; color: #ccd4dd; line-height: 1.55; margin-bottom: 16px; }
   .class-card {
     background: #161b22; border: 1px solid #30363d; border-radius: 16px;
@@ -1022,6 +1022,38 @@
     font-weight: 700; font-size: 14.5px; box-shadow: 0 4px 10px rgba(26,37,63,.08);
   }
   .mix-tabs button.sel { background: var(--navy); color: #fdf6e9; border-color: var(--navy); }
+
+  /* ================================================================
+     MOBILE OVERFLOW FIX (1 Dec 2026) — phone par sandbox screen se
+     bahar phail raha tha (panel/table/selector/shelf teeno cut).
+     Wajah: #viewMix ki width set hi nahi thi (baaki views ki hai),
+     is liye wo andar ki sab se lambi row — category tabs — jitna
+     phail kar centre se dono taraf overflow ho jata tha.
+     ================================================================ */
+  #viewMix { min-width: 0; }
+  #viewMix > *, #mixLabSlot, #mixLabSlot .lab { min-width: 0; max-width: 100%; }
+  .mix-panel { max-width: 100%; }
+  #mixTableWrap { max-width: 100%; overflow-x: auto; }
+  .mix-panel th, .mix-panel td { overflow-wrap: break-word; }
+  .mix-bar .mb-sel { min-width: 0; text-align: center; overflow-wrap: break-word; }
+
+  @media (max-width: 760px) {
+    .mix-panel { padding: 10px 10px 11px; border-radius: 14px; }
+    .mix-panel .mp-head { flex-wrap: wrap; row-gap: 6px; font-size: 12.5px; }
+    .mix-panel table { table-layout: fixed; font-size: 13px; }
+    .mix-panel th { font-size: 11px; padding: 2px 4px 5px; }
+    .mix-panel td { padding: 5px 4px; }
+    .mix-panel .mp-reaction { font-size: 13.5px; }
+    .mix-bar { font-size: 14px; padding: 9px 10px; gap: 8px; }
+    .mix-qty .mq-val { min-width: 74px; }
+    .mix-tabs { padding-top: 10px; }
+    .mix-tabs button { padding: 8px 15px; font-size: 14px; }
+  }
+  /* 372px layout wala beaker-wrap chhoti screen par bench se bahar
+     nikalta tha — visual scale aur kam karke andar rakha */
+  @media (max-width: 400px) {
+    .beaker-wrap { transform: scale(.82); margin-bottom: -90px; }
+  }
 </style>
 </head>
 <body>
