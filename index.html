@@ -906,6 +906,122 @@
     .nn-word { font-size: 23px; }
     .nn-banner { max-width: 440px; }
   }
+
+  /* ================================================================
+     SIZE STANDARD (Sehrish, 1 Dec 2026 — @engineeringnerdscience
+     reel = poori lab ka standard size). Poori tafseel:
+     equipment-size-standard.md. Beaker stage ki sab se bari cheez,
+     burette us ke upar, panel upar, tabs neeche.
+     ================================================================ */
+  /* phone par beaker pehle .85/.76 scale ho jata tha — ab bara rakha */
+  @media (max-width: 520px) {
+    .beaker-wrap { transform: scale(.88); transform-origin: top center; margin-bottom: -60px; }
+  }
+  @media (max-width: 380px) {
+    .beaker-wrap { transform: scale(.80); margin-bottom: -100px; }
+  }
+
+  /* --- Beaker graduation marks (reference jaisay: 50/150/250/350 ml) --- */
+  .grads {
+    position: absolute; right: 12px; top: 0; bottom: 0; width: 44px;
+    z-index: 5; pointer-events: none;
+    font-size: 10.5px; font-weight: 700; color: rgba(70,90,115,.85);
+  }
+  .grads span { position: absolute; right: 0; transform: translateY(50%); white-space: nowrap; }
+  .grads span::before {
+    content: ''; position: absolute; right: 30px; top: 50%; width: 16px; height: 2px;
+    background: rgba(70,90,115,.7); border-radius: 2px;
+  }
+  .grads .g50  { bottom: 16%; }
+  .grads .g150 { bottom: 40%; }
+  .grads .g250 { bottom: 64%; }
+  .grads .g350 { bottom: 86%; }
+
+  /* --- Burette: beaker ke seedha upar, centre par (standard size) --- */
+  .burette {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    bottom: 446px; /* nok beaker rim (432) se 14px upar khatam hoti hai */
+    width: 26px; height: 250px; z-index: 1; pointer-events: none; display: none;
+  }
+  body.mix-on .burette { display: block; }
+  .burette .b-tube {
+    position: absolute; left: 50%; transform: translateX(-50%); top: 0;
+    width: 20px; height: 196px;
+    border: 3px solid #7d8ea3; border-bottom: none; border-radius: 7px 7px 0 0;
+    background: linear-gradient(90deg, rgba(16,33,63,.10), rgba(255,255,255,.35) 45%, rgba(16,33,63,.06));
+    overflow: hidden;
+  }
+  .burette .b-fill {
+    position: absolute; left: 0; right: 0; top: 0; height: 62%;
+    background: rgba(64,164,235,.5); transition: background .4s ease;
+  }
+  .burette .b-cock {
+    position: absolute; left: 50%; transform: translateX(-50%); top: 192px;
+    width: 64px; height: 22px; border-radius: 8px;
+    background: linear-gradient(180deg, #2f7fe0, #1b5fc4);
+    border: 2.5px solid #7d8ea3; box-shadow: 0 4px 10px rgba(26,37,63,.25);
+  }
+  .burette .b-tip {
+    position: absolute; left: 50%; transform: translateX(-50%); top: 214px;
+    width: 7px; height: 36px;
+    background: linear-gradient(90deg, rgba(16,33,63,.12), rgba(255,255,255,.5), rgba(16,33,63,.10));
+    border: 2px solid #7d8ea3; border-top: none; border-radius: 0 0 5px 5px;
+  }
+
+  /* ================================================================
+     FREE MIXING SANDBOX (reference style: panel upar, tabs neeche)
+     ================================================================ */
+  #viewMix { animation: viewIn .38s ease both; }
+  .mix-btn { background: linear-gradient(92deg, #57e6c9, #10a9b7 55%, #2268d8); }
+  .mix-panel {
+    background: var(--navy); color: #fdf6e9; border-radius: 16px;
+    padding: 12px 14px 13px; margin-bottom: 12px;
+    box-shadow: 0 14px 30px rgba(26,37,63,.28);
+  }
+  .mix-panel .mp-head {
+    display: flex; gap: 8px; align-items: center; margin-bottom: 8px;
+    font-weight: 800; letter-spacing: .8px; font-size: 13.5px;
+  }
+  .mix-panel .mp-head .mp-tab {
+    background: rgba(255,255,255,.14); color: #fdf6e9; border-radius: 8px; padding: 4px 12px;
+  }
+  .mix-panel .mp-head .mp-tab.dim { background: transparent; color: rgba(253,246,233,.55); border: 1px solid rgba(253,246,233,.3); }
+  .mix-panel table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .mix-panel th {
+    text-align: left; color: var(--yellow); font-size: 12px; letter-spacing: .6px;
+    padding: 2px 6px 6px; border-bottom: 1px solid rgba(253,246,233,.25);
+  }
+  .mix-panel td { padding: 5px 6px; border-bottom: 1px solid rgba(253,246,233,.10); }
+  .mix-panel .mp-empty { color: rgba(253,246,233,.65); font-size: 14px; padding: 4px 6px; }
+  .mix-panel .mp-reaction {
+    margin-top: 9px; background: rgba(255,255,255,.10); border-left: 4px solid var(--yellow);
+    border-radius: 8px; padding: 8px 10px; font-size: 14.5px; line-height: 1.45;
+  }
+  .mix-panel .mp-reaction:empty { display: none; }
+  .mix-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center;
+    background: var(--sheet); border: 1px solid var(--line); border-radius: 14px;
+    padding: 10px 12px; margin-bottom: 12px; box-shadow: 0 8px 20px rgba(26,37,63,.10);
+    font-size: 15px; color: var(--ink);
+  }
+  .mix-bar .mb-sel b { color: var(--navy); }
+  .mix-qty { display: inline-flex; align-items: center; gap: 8px; }
+  .mix-qty button {
+    width: 46px; height: 46px; min-height: 46px; padding: 0; border-radius: 50%;
+    font-size: 24px; font-weight: 800; line-height: 1;
+  }
+  .mix-qty .mq-val { min-width: 86px; text-align: center; font-weight: 700; color: var(--navy); }
+  .mix-tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 4px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .mix-tabs::-webkit-scrollbar { display: none; }
+  .mix-tabs button {
+    flex: 0 0 auto; border-radius: 999px; min-height: 46px; padding: 9px 18px;
+    background: var(--sheet); color: var(--ink); border: 1.5px solid var(--line);
+    font-weight: 700; font-size: 14.5px; box-shadow: 0 4px 10px rgba(26,37,63,.08);
+  }
+  .mix-tabs button.sel { background: var(--navy); color: #fdf6e9; border-color: var(--navy); }
 </style>
 </head>
 <body>
@@ -1029,6 +1145,8 @@
 
   <button class="freelab-btn" onclick="openFreeLab()">Free Lab &mdash; Apni Marzi ki Mixing</button>
   <p class="hint" style="text-align:center">Free Lab mein poori chemicals shelf, beaker, burner aur test tubes milte hain &mdash; jo chaho mix karke dekho.</p>
+  <button class="freelab-btn mix-btn" onclick="openMix()">Free Mixing &mdash; Sandbox</button>
+  <p class="hint" style="text-align:center">Sandbox mein category se chemical chuno, miqdar (quantity) +/&minus; se set karo, bare beaker mein daalo aur CONTENTS panel mein dekho andar kya hai aur reaction kya hua.</p>
 </div>
 
 <div id="viewExp" style="display:none">
@@ -1060,6 +1178,38 @@
   <div id="freeLabSlot"></div>
 </div>
 
+<div id="viewMix" style="display:none">
+  <div class="view-top">
+    <button class="ghost back-btn" onclick="goHome()">&#8592; Wapas</button>
+    <div class="view-title">Free Mixing &mdash; Sandbox</div>
+  </div>
+  <div class="mix-panel" id="mixPanel">
+    <div class="mp-head"><span class="mp-tab">CONTENTS</span><span class="mp-tab dim">REACTIONS</span><span style="margin-left:auto; letter-spacing:0; font-weight:600; font-size:12.5px; color:rgba(253,246,233,.7)">Beaker ke andar kya hai</span></div>
+    <div id="mixTableWrap"><div class="mp-empty">Beaker khaali hai — neeche category se chemical chuno aur bottle par click karke daalo.</div></div>
+    <div class="mp-reaction" id="mixReaction"></div>
+  </div>
+  <div class="mix-bar">
+    <span class="mb-sel">Chemical: <b id="mixSelName">koi nahi chuna</b></span>
+    <span class="mix-qty">Miqdar:
+      <button onclick="mixQtyStep(-1)" aria-label="Miqdar kam karo">&minus;</button>
+      <span class="mq-val" id="mixQtyVal">1 hissa</span>
+      <button onclick="mixQtyStep(1)" aria-label="Miqdar barhao">+</button>
+    </span>
+  </div>
+  <div id="mixLabSlot"></div>
+  <div class="mix-tabs" id="mixTabs">
+    <button data-cat="all" class="sel" onclick="setMixCat('all')">Sab</button>
+    <button data-cat="water" onclick="setMixCat('water')">Water</button>
+    <button data-cat="acids" onclick="setMixCat('acids')">Acids</button>
+    <button data-cat="bases" onclick="setMixCat('bases')">Bases</button>
+    <button data-cat="salts" onclick="setMixCat('salts')">Salts</button>
+    <button data-cat="neutrals" onclick="setMixCat('neutrals')">Neutrals</button>
+    <button data-cat="indicators" onclick="setMixCat('indicators')">Indicators</button>
+    <button data-cat="metals" onclick="setMixCat('metals')">Metals</button>
+    <button data-cat="organic" onclick="setMixCat('organic')">Organic</button>
+  </div>
+</div>
+
 <div id="labHolder" style="display:none">
 <div class="lab">
 
@@ -1084,10 +1234,16 @@
         <span>Bulb Test</span>
       </div>
       <div class="ph-strip" id="phStrip" style="display:none"><span>pH</span></div>
+      <div class="burette" id="buretteEl">
+        <div class="b-tube"><div class="b-fill" id="buretteFill"></div></div>
+        <div class="b-cock"></div>
+        <div class="b-tip"></div>
+      </div>
       <div class="beaker" id="beaker">
         <div class="liquid" id="liquid"></div>
         <div class="foam" id="foam"></div>
         <div class="precip" id="precip"></div>
+        <div class="grads"><span class="g350">350</span><span class="g250">250</span><span class="g150">150</span><span class="g50">50</span></div>
         <div class="solid-bit" id="znBit" style="bottom:8px; left:74px;"></div>
         <div class="solid-bit" id="naBit" style="bottom:auto; top:168px; left:38px;"></div>
       </div>
@@ -1147,6 +1303,7 @@
 
 <div id="stage"></div>
 
+<script src="audio-data.js"></script>
 <script>
   // ---------------- Data ----------------
   var CHEM = {
@@ -1373,15 +1530,85 @@
     try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
   }
 
+  // ================================================================
+  // RECORDED NARRATION — Gemini TTS se record ki hui awaaz (female).
+  // AUDIO_NARR: exact English line -> audio file. Line ka record ho to
+  // wahi bajta hai; na ho to neeche wali browser TTS fallback chalti hai.
+  // ================================================================
+  var AUDIO_NARR = {"Board practical. Making oxygen.":"audio/oxygen/name.mp3","Pour hydrogen peroxide into the beaker.":"audio/oxygen/step1.mp3","Add a little manganese dioxide to it.":"audio/oxygen/step2.mp3","Watch the bubbles coming out. In the board practical, bring a glowing splint near the gas and it will catch fire again. That is the test for oxygen.":"audio/oxygen/step3.mp3","What did we make? Oxygen gas and water. Manganese dioxide is a catalyst and stays as it was. Why? Manganese dioxide breaks down hydrogen peroxide very fast. A glowing splint bursts back into flame in oxygen, and that is how oxygen is identified in the board practical.":"audio/oxygen/result.mp3","Board practical. Making carbon dioxide, from marble and acid.":"audio/co2gen/name.mp3","Put marble chips into the beaker.":"audio/co2gen/step1.mp3","Then pour in hydrochloric acid.":"audio/co2gen/step2.mp3","Pass the gas that forms through lime water. It will turn milky, and that is the identity of this gas.":"audio/co2gen/step3.mp3","What did we make? Carbon dioxide gas, calcium chloride, and water. Why? The acid breaks down the marble, which is calcium carbonate, and releases carbon dioxide gas. This gas turns lime water milky, and that is how carbon dioxide is identified in the board practical.":"audio/co2gen/result.mp3","The marble chips are fizzing hard in the acid. Those bubbles are carbon dioxide gas. Pass this gas through lime water and it will turn milky.":"audio/reactions/caco3.mp3","Board practical. Making hydrogen, and the pop test.":"audio/hydrogen/name.mp3","Pour hydrochloric acid into the beaker.":"audio/hydrogen/step1.mp3","Drop a piece of zinc into it.":"audio/hydrogen/step2.mp3","Bring a burning splint near the mouth. The pop sound is the test for hydrogen.":"audio/hydrogen/step3.mp3","What did we make? Hydrogen gas and zinc chloride. Why? Zinc pushes hydrogen out of the acid and takes its place. Hydrogen is a flammable gas, so the splint makes a pop sound.":"audio/hydrogen/result.mp3","Board practical. The litmus test. Acid, base, or neutral.":"audio/litmus/name.mp3","Pour hydrochloric acid into the beaker first.":"audio/litmus/step1.mp3","Then add blue litmus, and watch the color change.":"audio/litmus/step2.mp3","Remember, a base has the opposite effect on red litmus. It turns it blue.":"audio/litmus/step3.mp3","What did we make? A red litmus solution. The acid has been identified. Why? Litmus is a natural indicator. An acid turns blue litmus red, a base turns red litmus blue, and a neutral substance has no effect on either.":"audio/litmus/result.mp3","The blue litmus has turned red! That means this solution is an acid. Remember, an acid turns blue litmus red.":"audio/reactions/litmusRed.mp3"};
+
+  // AUDIO_NARR_DATA (audio-data.js): recorded lines as embedded data URIs;
+  // paths above stay as fallback if audio-data.js fails to load.
+  if (window.AUDIO_NARR_DATA) { for (var __k in window.AUDIO_NARR_DATA) { AUDIO_NARR[__k] = window.AUDIO_NARR_DATA[__k]; } }
+  var narrPlayer = null;
+  var narrQueue = [];
+  var narrBusy = false;
+
+  function stopNarrAudio() {
+    narrQueue = [];
+    narrBusy = false;
+    if (narrPlayer) {
+      narrPlayer.onended = null;
+      narrPlayer.onerror = null;
+      try { narrPlayer.pause(); narrPlayer.removeAttribute('src'); narrPlayer.load(); } catch (e) {}
+    }
+  }
+
+  function pumpNarrQueue() {
+    if (narrBusy || !instructorOn) return;
+    var item = narrQueue.shift();
+    if (!item) return;
+    narrBusy = true;
+    if (item.src) {
+      if (!narrPlayer) narrPlayer = new Audio();
+      narrPlayer.src = item.src;
+      narrPlayer.onended = function () { narrBusy = false; pumpNarrQueue(); };
+      narrPlayer.onerror = function () {
+        // file na mile / na chale to usi line ko browser TTS se bol do
+        narrBusy = false;
+        if (item.text) speakRaw(item.text, engVoice, 'en-US', 0.9, false);
+        pumpNarrQueue();
+      };
+      var p = narrPlayer.play();
+      if (p && p.catch) p.catch(function () { if (narrPlayer) narrPlayer.onerror(); });
+    } else {
+      // TTS fallback item
+      try {
+        var u = new SpeechSynthesisUtterance(item.text);
+        if (item.voice) { u.voice = item.voice; u.lang = item.voice.lang; }
+        else if (item.lang) u.lang = item.lang;
+        u.rate = item.rate;
+        u.onend = function () { narrBusy = false; pumpNarrQueue(); };
+        u.onerror = function () { narrBusy = false; pumpNarrQueue(); };
+        speechSynthesis.speak(u);
+      } catch (e) { narrBusy = false; pumpNarrQueue(); }
+    }
+  }
+
   function stopSpeech() {
+    stopNarrAudio();
     if (!speechOK) return;
     try { speechSynthesis.cancel(); } catch (e) {}
   }
 
   function speakRaw(text, voice, lang, rate, interrupt) {
-    if (!speechOK || !instructorOn || !text) return;
+    if (!instructorOn || !text) return;
+    if (interrupt) { stopNarrAudio(); if (speechOK) { try { speechSynthesis.cancel(); } catch (e) {} } }
+    // Recorded awaaz sirf English narrator lines ke liye hai
+    var isEnglish = !lang || ('' + lang).toLowerCase().indexOf('en') === 0;
+    if (isEnglish && AUDIO_NARR[text]) {
+      narrQueue.push({ src: AUDIO_NARR[text], text: text });
+      pumpNarrQueue();
+      return;
+    }
+    if (!speechOK) return;
+    if (narrBusy || narrQueue.length) {
+      // agar recorded lines queue mein hain to TTS ko bhi line mein rakho
+      narrQueue.push({ text: text, voice: voice, lang: lang, rate: rate });
+      pumpNarrQueue();
+      return;
+    }
     try {
-      if (interrupt) speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       if (voice) { u.voice = voice; u.lang = voice.lang; }
       else if (lang) u.lang = lang;
@@ -2237,7 +2464,7 @@
       })
       .then(function () {
         if (stream) { stream.style.opacity = '0'; }
-        if (dest === 'beaker') { contents[key] = true; render(); guidedAction('add:' + key); }
+        if (dest === 'beaker') { contents[key] = true; render(); guidedAction('add:' + key); mixPour(key); }
         else { tubes[dest].contents[key] = true; renderTube(dest); }
         return wait(250);
       })
@@ -2906,6 +3133,8 @@
     if (pouring) return;
     contents = {};
     co2Blown = false;
+    mixQty = {}; mixReactionText = '';
+    if (document.body.classList.contains('mix-on')) updateMixPanel();
     if (burnerOn) toggleBurner();
     render();
     if (!silent) setNote('Beaker khaali kar diya. Naya experiment shuru karo!', '');
@@ -3331,6 +3560,7 @@
       if (rKey && SPEAK_LINES[rKey]) { speakAuto(SPEAK_LINES[rKey], SPEAK_LINES_UR[rKey], false); wahPop(); }
       lastReactionKey = rKey;
     }
+    if (document.body.classList.contains('mix-on')) mixReactionUpdate(reacted, note, eq);
     wantHiss = boilingNow || (has('sodium') && has('water'));
     syncSounds();
   }
@@ -3583,8 +3813,11 @@
     document.getElementById('viewHome').style.display = (name === 'home') ? '' : 'none';
     document.getElementById('viewExp').style.display = (name === 'exp') ? '' : 'none';
     document.getElementById('viewFree').style.display = (name === 'free') ? '' : 'none';
+    document.getElementById('viewMix').style.display = (name === 'mix') ? '' : 'none';
     if (name === 'exp') document.getElementById('expLabSlot').appendChild(labEl);
     if (name === 'free') document.getElementById('freeLabSlot').appendChild(labEl);
+    if (name === 'mix') document.getElementById('mixLabSlot').appendChild(labEl);
+    if (name !== 'mix') document.body.classList.remove('mix-on');
     window.scrollTo(0, 0);
   }
 
@@ -3638,6 +3871,111 @@
     if (burnerOn) toggleBurner();
     expMode = null;
     showView('home');
+  }
+
+  // ================================================================
+  // FREE MIXING SANDBOX — category tabs, miqdar +/-, CONTENTS panel.
+  // Reaction engine wohi purana render() hai: sandbox sirf usi
+  // contents set mein pour karta hai, is liye saare mashhoor
+  // reactions (rang badalna, bulbule, precipitate, "koi reaction
+  // nahi") yahan bhi khud chal jate hain — narration + sound same.
+  // ================================================================
+  var MIX_CATS = {
+    water:     ['water'],
+    acids:     ['hcl', 'vinegar', 'lemon'],
+    bases:     ['naoh', 'lime', 'soap'],
+    salts:     ['cuso4', 'znso4', 'salt', 'soda', 'caco3'],
+    neutrals:  ['sugar', 'sand', 'naph', 'ink', 'h2o2', 'bromine', 'battery'],
+    indicators:['phenol', 'litmusB', 'litmusR'],
+    metals:    ['sodium', 'zinc', 'copper', 'magnesium', 'calcium', 'mno2'],
+    organic:   ['ethene', 'ethane']
+  };
+  var mixCat = 'all';
+  var mixQtyVal = 1;          // hisay: 1..5
+  var mixQty = {};            // beaker key -> kul hisay
+  var mixSel = null;          // akhri chuna gaya chemical
+  var mixReactionText = '';
+
+  function openMix() {
+    if (pouring) return;
+    cancelGuided();
+    stopSpeech();
+    expMode = null;
+    showView('mix');
+    document.body.classList.add('mix-on');
+    applyEquipment(null);
+    setMixCat(mixCat);
+    setTarget('beaker');
+    updateMixPanel();
+    speakAuto('Free mixing sandbox. Pick a category, choose any chemical, set the quantity, and pour it into the big beaker. The contents panel will show what is inside, and what reaction happens.', '', true);
+  }
+
+  function setMixCat(cat) {
+    mixCat = cat;
+    var tabs = document.querySelectorAll('#mixTabs button');
+    tabs.forEach(function (b) { b.classList.toggle('sel', b.getAttribute('data-cat') === cat); });
+    if (!document.body.classList.contains('mix-on')) return;
+    var allowed = (cat === 'all') ? null : MIX_CATS[cat];
+    Object.keys(bottleEls).forEach(function (k) {
+      bottleEls[k].style.display = (!allowed || allowed.indexOf(k) !== -1) ? '' : 'none';
+    });
+  }
+
+  function mixQtyStep(d) {
+    mixQtyVal = Math.min(5, Math.max(1, mixQtyVal + d));
+    document.getElementById('mixQtyVal').textContent = mixQtyVal + (mixQtyVal === 1 ? ' hissa' : ' hisay');
+  }
+
+  // pourChemical ke beaker wale step se hook — sirf sandbox mode mein
+  function mixPour(key) {
+    if (!document.body.classList.contains('mix-on')) return;
+    mixSel = key;
+    mixQty[key] = (mixQty[key] || 0) + mixQtyVal;
+    document.getElementById('mixSelName').textContent = CHEM[key].name;
+    var bf = document.getElementById('buretteFill');
+    if (bf) bf.style.background = CHEM[key].color || CHEM[key].fill;
+    updateMixPanel();
+  }
+
+  function mixStateOf(key) {
+    if (key === 'ethene' || key === 'ethane') return 'Gas — bulbulo ki surat';
+    if (CHEM[key].liquid) return 'Ghul gaya';
+    if (Object.keys(contents).some(function (k) { return CHEM[k].liquid; })) return 'Neeche baitha hai';
+    return 'Solid — beaker mein hai';
+  }
+
+  function mixQtyText(key) {
+    var q = mixQty[key] || 1;
+    if (CHEM[key].liquid) return q + (q === 1 ? ' hissa' : ' hisay') + ' (≈' + (q * 25) + ' ml)';
+    return q + (q === 1 ? ' tukra/hissa' : ' tukray/hisay');
+  }
+
+  function updateMixPanel() {
+    var wrap = document.getElementById('mixTableWrap');
+    if (!wrap) return;
+    var keys = Object.keys(mixQty).filter(function (k) { return contents[k]; });
+    if (!keys.length) {
+      wrap.innerHTML = '<div class="mp-empty">Beaker khaali hai — neeche category se chemical chuno aur bottle par click karke daalo.</div>';
+    } else {
+      var rows = keys.map(function (k) {
+        return '<tr><td>' + CHEM[k].name + '</td><td>' + mixQtyText(k) + '</td><td>' + mixStateOf(k) + '</td></tr>';
+      }).join('');
+      wrap.innerHTML = '<table><tr><th>Reactant</th><th>Quantity</th><th>Dissolved / Halat</th></tr>' + rows + '</table>';
+    }
+    var r = document.getElementById('mixReaction');
+    if (r) r.innerHTML = mixReactionText;
+  }
+
+  // render() ke aakhir se hook — reaction note/eq wohi jo narrator bolta hai
+  function mixReactionUpdate(reacted, note, eq) {
+    if (reacted && note) {
+      mixReactionText = '<b>Reaction:</b> ' + note + (eq ? '<br><b>' + eq + '</b>' : '');
+    } else if (Object.keys(contents).length > 1) {
+      mixReactionText = '<b>Reaction:</b> Ye cheezein bas mix ho gayi hain — koi khaas reaction nahi hua.';
+    } else {
+      mixReactionText = '';
+    }
+    updateMixPanel();
   }
 
   render();
