@@ -1054,6 +1054,7 @@
   @media (max-width: 400px) {
     .beaker-wrap { transform: scale(.82); margin-bottom: -90px; }
   }
+
 </style>
 </head>
 <body>
@@ -1120,7 +1121,7 @@
   <p>Chemical chuno, beaker ya test tube mein daalo, reaction dekho!</p>
   <button class="snd" id="soundBtn" onclick="toggleSound()">Sound: ON</button>
   <button class="snd" id="instrBtn" onclick="toggleInstructor()">Instructor ki awaaz: ON</button>
-  <button class="snd" id="langBtn" onclick="toggleNarrLang()">Narrator: English</button>
+  <button class="snd" id="langBtn" onclick="toggleNarrLang()">Narrator: Urdu</button>
   <div id="urNote" style="display:none; margin-top:8px; font-size:14px; color:#c8452c;">Is device par Urdu awaaz nahi mili — English narrator chal raha hai</div>
 </header>
 
@@ -1174,6 +1175,7 @@
         <button onclick="openExperiment('unsat')">Ch 4: Hydrocarbons (Unsaturation)<span class="btag test">Chapter Test</span></button>
       </div>
   </div>
+
 
   <button class="freelab-btn" onclick="openFreeLab()">Free Lab &mdash; Apni Marzi ki Mixing</button>
   <p class="hint" style="text-align:center">Free Lab mein poori chemicals shelf, beaker, burner aur test tubes milte hain &mdash; jo chaho mix karke dekho.</p>
@@ -1336,6 +1338,7 @@
 <div id="stage"></div>
 
 <script src="audio-data.js"></script>
+<script src="audio-data-ur.js"></script>
 <script>
   // ---------------- Data ----------------
   var CHEM = {
@@ -1516,16 +1519,17 @@
   }
 
   // ================================================================
-  // INSTRUCTOR — bolne wali teacher (Web Speech API, muft, browser ke andar)
-  // On-screen text Roman Urdu hai, lekin narrator ENGLISH bolti hai
-  // (user ka faisla: Urdu TTS ka accent theek nahi tha). Awaaz: FEMALE English pehle.
+  // INSTRUCTOR — bolne wali teacher (muft, browser ke andar)
+  // On-screen text Roman Urdu hai. Narrator ki asal awaaz URDU RECORDED hai
+  // (Gemini TTS, female — Sehrish ka hukum 2026-12-03 + 2026-12-07);
+  // jis line ka record na ho, wahan Web Speech API fallback chalti hai.
   // Speak strings mein hamesha puray naam — formulas/symbols kabhi nahi bolne.
   // ================================================================
   var speechOK = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
   var instructorOn = true;
   var engVoice = null;
   var urVoice = null;
-  var narrLang = 'en';   // 'en' (default) ya 'ur' — header ke Narrator toggle se badalta hai
+  var narrLang = 'ur';   // 'ur' (default — Sehrish ka hukum 2026-12-07: VO Urdu) ya 'en' — header ke Narrator toggle se badalta hai
 
   // naam se female awaaz pehchanne ke nishan
   var FEMALE_HINTS = ['female', 'zira', 'jenny', 'aria', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'serena', 'susan', 'catherine', 'google us english', 'google uk english', 'lekha', 'veena', 'kavya', 'priya', 'heera', 'kalpana', 'salma', 'amira', 'fatima', 'aisha', 'sana', 'hina'];
@@ -1572,6 +1576,13 @@
   // AUDIO_NARR_DATA (audio-data.js): recorded lines as embedded data URIs;
   // paths above stay as fallback if audio-data.js fails to load.
   if (window.AUDIO_NARR_DATA) { for (var __k in window.AUDIO_NARR_DATA) { AUDIO_NARR[__k] = window.AUDIO_NARR_DATA[__k]; } }
+
+  // AUDIO_NARR_UR: English line -> URDU recorded awaaz (data URI,
+  // audio-data-ur.js se). Urdu mode mein speakAuto pehle yehi bajata hai;
+  // jis line ka record na ho, wo device ki Urdu awaaz par, warna English par
+  // girti hai — kabhi khamoshi nahi.
+  var AUDIO_NARR_UR = {};
+  if (window.AUDIO_NARR_UR_DATA) { for (var __ku in window.AUDIO_NARR_UR_DATA) { AUDIO_NARR_UR[__ku] = window.AUDIO_NARR_UR_DATA[__ku]; } }
   var narrPlayer = null;
   var narrQueue = [];
   var narrBusy = false;
@@ -1597,8 +1608,10 @@
       narrPlayer.onended = function () { narrBusy = false; pumpNarrQueue(); };
       narrPlayer.onerror = function () {
         // file na mile / na chale to usi line ko browser TTS se bol do
+        // (Urdu record fail ho to pehle device ki Urdu awaaz, phir English)
         narrBusy = false;
-        if (item.text) speakRaw(item.text, engVoice, 'en-US', 0.9, false);
+        if (item.urText && urVoice) speakRaw(item.urText, urVoice, 'ur-PK', 0.92, false);
+        else if (item.text) speakRaw(item.text, engVoice, 'en-US', 0.9, false);
         pumpNarrQueue();
       };
       var p = narrPlayer.play();
@@ -1654,11 +1667,20 @@
     speakRaw(text, engVoice, 'en-US', 0.9, interrupt);
   }
 
-  // Urdu mode: device par Urdu awaaz ho to Urdu line (ur-PK, rate 0.92).
+  // Urdu recorded awaaz queue mein daalo (interrupt ho to pehle sab roko).
+  function speakUrduRecorded(enText, urText, interrupt) {
+    if (interrupt) { stopNarrAudio(); if (speechOK) { try { speechSynthesis.cancel(); } catch (e) {} } }
+    narrQueue.push({ src: AUDIO_NARR_UR[enText], text: enText, urText: urText });
+    pumpNarrQueue();
+  }
+
+  // Urdu mode: pehle is line ki URDU RECORDED awaaz (Gemini TTS, female).
+  // Record na ho to device par Urdu awaaz ho to Urdu line (ur-PK, rate 0.92).
   // Urdu awaaz NA ho to English line hi boli jati hai — Urdu script ko
   // English awaaz se kabhi nahi parhna, wo garble ho jati hai.
   function speakAuto(enText, urText, interrupt) {
     if (narrLang === 'ur') {
+      if (AUDIO_NARR_UR[enText]) { speakUrduRecorded(enText, urText, interrupt); return; }
       if (urVoice && urText) { speakRaw(urText, urVoice, 'ur-PK', 0.92, interrupt); return; }
       updateLangNote();
     }
@@ -1680,8 +1702,9 @@
     var n = document.getElementById('urNote');
     if (!n) return;
     if (narrLang !== 'ur') { n.style.display = 'none'; return; }
-    // Urdu sirf tab bolti hai jab user khud toggle se chune — default hamesha English.
-    // Urdu chunte hi note dikhao: quality device ki awaaz par depend karti hai.
+    // Urdu ab default hai aur zyada-tar lines RECORDED hain — note sirf tab
+    // dikhao jab recorded data hi na ho (warna note ghalat khabar dega).
+    if (window.AUDIO_NARR_UR_DATA && Object.keys(window.AUDIO_NARR_UR_DATA).length) { n.style.display = 'none'; return; }
     n.textContent = urVoice
       ? 'Note: Urdu awaaz ki quality is device ki apni awaaz par depend karti hai — kuch devices par ye robotic lag sakti hai.'
       : 'Is device par Urdu awaaz nahi mili — English narrator chal raha hai';
